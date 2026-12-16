@@ -108,49 +108,58 @@ the receipt, so anyone can replay and audit the decision.
 
 Deployer namespace: `g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9`
 
-### Onyx testnet
+- **Website:** https://arrijalu.github.io/almanac/
+- **Demo video (96s):** https://arrijalu.github.io/almanac/almanac-fusion-demo-96s.mp4
+
+### Onyx testnet (onyx-1) — full seed proof landed 16 Dec
 
 | Realm | Link | Status |
 |---|---|---|
-| almanacdb | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb | live, HTTP 200; seed of 7 series submitted |
-| watchtower | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower | live, HTTP 200 |
-| arena | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena | addpkg broadcast (height 1895234); link still 404 = GPAS not yet enabled, so **not** claimed live |
+| almanacdb | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb | live; 7 seed series registered (heights 1901381–1901387), real keeper samples submitted for all 7 (heights 1901394–1901400) |
+| watchtower | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower | live; watch #1 watch #1 opened (height 1901401, tx `UDOjfnUCz0B9peh3VIvau+mY9TzOGxoFfPYmCMKy9Uc=`, `rhine-kaub` obs 1797426900 >= 190), resolution pending that exact-time sample |
+| arena2 | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena2 | live; jury cycle (register provider / assert / challenge / vote) running on Onyx 16 Dec evening; finalize only after the 2-hour challenge+jury window via a scheduled finisher — **not** claimed finalized yet |
+
+Seed series: `rhine-kaub`, `rhine-mainz`, `rhine-koeln`, `rhine-bonn`
+(cm, WSV Pegelonline, 900s period) and `temp-warsaw`, `temp-berlin`,
+`temp-munich` (deciC, aviationweather METAR, native observation
+timestamps — METAR reports are not aligned to a fixed period grid, so
+these series register `periodSec=0`, the realm's native-timestamp mode).
+Every height and tx hash: [docs/evidence-onyx-proof-16dec.md](docs/evidence-onyx-proof-16dec.md).
 
 ### Gno.land mainnet (gnoland-1)
 
-All three fusion realms are broadcast on mainnet but **inert until
-GPAS enables them** — their pages return 404 today. We will update this
-section when they enable; until then, do not treat mainnet fusion as
-live.
+Fusion realms are GPAS-enabled and live (HTTP 200):
 
-| Realm | Path | addpkg height |
+| Realm | Link | Status |
 |---|---|---|
-| almanactypes (package) | `gno.land/p/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanactypes` | 2320377 |
-| almanacdb | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb | 2320381 |
-| watchtower | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower | 2320383 |
-| arena | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena | 2320385 |
+| almanacdb | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb | live; `rhine-kaub` registered. Fusion `Submit` has **not** landed yet: its storage charge is 688300ugnot and the deployer balance after the narrow proof below is 73300ugnot, so the sample cannot be paid for without a top-up. Disclosed, not claimed. |
+| watchtower | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower | live; watch #1 (`rhine-kaub` obs 1797415200 >= 190) is **pending** until the almanacdb sample above lands |
+| arena2 | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena2 | live, empty (0 providers/assertions). Mainnet arena round **skipped** — bond funding does not fit the remaining balance; the arena jury cycle is proven on Onyx instead (above). `temp-warsaw` mainnet registration likewise skipped for balance. |
 
-Tx hashes, gas, and the full deployment log:
-[docs/evidence-fusion-16dec.md](docs/evidence-fusion-16dec.md).
+Narrow version (single Kaub series, `r/almanac` + `r/riverwatch`) —
+mainnet end-to-end proof landed 16 Dec:
 
-The earlier narrow version (single Kaub series: `r/almanac` +
-`r/riverwatch`, mainnet heights 2319050 / 2319052) is still in this
-repo and still the proven end-to-end loop on Onyx: a 200 cm watch
-resolved `met=true` against the exact 2026-12-16T03:15+01:00 Kaub
-sample. The fusion version generalizes that loop to any series and
-adds providers and disputes.
+- `almanac` Post, Kaub **199 cm** at 2026-12-16 07:30 UTC — height
+  **2326148**, tx `Q++j2/lhwlqlIuJzyrIFWBgRIDnJa4z0jvOPQZ74UMg=`
+  (https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanac)
+- `riverwatch` Resolve, watch #1 threshold 190 cm, **met=true** —
+  height **2326151**, tx `4JL/fAO+J+L7mBNZOgibqesul0VSzJP/rboTK+BREJo=`
+  (https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/riverwatch)
+
+Earlier deployment heights/tx hashes:
+[docs/evidence-fusion-16dec.md](docs/evidence-fusion-16dec.md) and
+[docs/evidence-mainnet-16dec.md](docs/evidence-mainnet-16dec.md).
 
 ### The deposit math, plainly
 
 Registering a series locks a **5 GNOT deposit** that funds its
-keepers. The full seed of 7 would lock 7 × 5 = **35 GNOT**. After the
-mainnet broadcasts the deployer holds **25.3806 GNOT** — not enough
-for all seven at once, and GPAS storage charges are still to come.
-So the mainnet finisher registers **one series first** (`rhine-kaub`),
-opens a watch, posts a real sample, resolves it, and runs one arena
-assert/challenge/vote/finalize cycle. The other six seed series follow
-as funding allows. Anyone can also register and fund any catalog
-series themselves — registration is permissionless.
+keepers. The full seed of 7 locks 7 × 5 = **35 GNOT** — done on Onyx
+testnet above. On mainnet the deployer funded what it could:
+`rhine-kaub` registered, watch opened, narrow proof resolved; the
+remaining 73300ugnot does not cover the fusion sample's 688300ugnot
+storage charge, a Warsaw registration, or arena bonds, and no top-up
+was made. Anyone can register and fund any catalog series themselves —
+registration is permissionless.
 
 ## Money model
 
