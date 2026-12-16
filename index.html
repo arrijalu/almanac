@@ -49,9 +49,10 @@ footer{padding:28px 0;color:var(--mut);font-size:13px;display:flex;justify-conte
 </style></head><body>
 <header class="top"><div class="logo">ALMANAC<b>.</b></div><span class="net"><i></i>Onyx live · Mainnet live</span>
 <nav role="tablist" aria-label="Almanac sections">
-<button role="tab" aria-selected="true" data-view="app">App</button><button role="tab" aria-selected="false" data-view="docs">Docs</button><button role="tab" aria-selected="false" data-view="paper">Whitepaper</button><button role="tab" aria-selected="false" data-view="status">Status</button>
+<button type="button" role="tab" aria-selected="true" data-view="app">App</button><button type="button" role="tab" aria-selected="false" data-view="docs">Docs</button><button type="button" role="tab" aria-selected="false" data-view="paper">Whitepaper</button><button type="button" role="tab" aria-selected="false" data-view="status">Status</button>
 </nav></header>
 <main class="wrap">
+<div class="view on" id="view-app">
 <section class="mast"><div><div class="kick">Shared measurement + dispute layer · Gno.land</div>
 <h1>Settle markets from a record anyone can audit.</h1>
 <p class="lede">Almanac stores real-world measurements at the exact time a question asks about. Prediction markets read the same record and keep a receipt. If an answer is disputed, <b>bonds and a jury</b> decide from evidence, not from a creator's say-so.</p>
@@ -63,7 +64,6 @@ footer{padding:28px 0;color:var(--mut);font-size:13px;display:flex;justify-conte
 <li><b>5 GNOT</b><span>deposit to activate one series</span></li>
 </ul><p class="sub" style="margin-top:14px">800 is a prepared menu, not 800 live feeds. A series goes on-chain when a market or sponsor funds it, so gas is only spent on data somebody uses.</p></aside></section>
 
-<div class="view on" id="view-app">
 <section class="sec" id="catalog"><h2>Data catalog</h2><p class="sub">Pick a series, set a threshold, and see the receipt a prediction market would pin. This console runs the same rules locally; live records are on the mainnet and Onyx realms linked in Status.</p>
 <div class="grid"><div class="pane">
 <label for="q">Search series</label><input id="q" type="search" placeholder="Kaub, Warsaw, temperature">
@@ -79,7 +79,7 @@ footer{padding:28px 0;color:var(--mut);font-size:13px;display:flex;justify-conte
 <div><label for="jurors">Jurors</label><input id="jurors" type="number" value="5" min="1" max="21"></div></div>
 <label for="outcome">Jury outcome</label><select id="outcome"><option value="proposer">Proposer wins</option><option value="challenger">Challenger wins</option><option value="none">No challenge</option></select>
 <p><button class="btn" id="runArena">Run the arena</button></p>
-<p class="sub">Rules from r/arena: equal bonds, winner takes 90% of the loser's bond, 10% pays the jury. Jurors are providers bonded at 5 GNOT or more.</p>
+<p class="sub">Rules from arena2 (the fixed dispute realm live on mainnet): equal bonds, winner takes 90% of the loser's bond, 10% pays the jury. Jurors are providers bonded at 5 GNOT or more.</p>
 </div><div class="pane"><div class="receipt" id="arenaOut" aria-live="polite">Press “Run the arena”.</div></div></div></section>
 
 <section class="sec"><h2>Use the data in your realm</h2><p class="sub">A consumer realm asks one question and stores the receipt. No resolver of its own, no private copy of the truth.</p>
@@ -148,7 +148,7 @@ arena:      RegisterProvider · WithdrawBond · Report
 <a class="btn ghost" href="https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena2">arena2 mainnet</a>
 <a class="btn ghost" href="https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb">almanacdb on Onyx</a>
 <a class="btn ghost" href="https://github.com/arrijalu/almanac">Public repo</a></p>
-<div class="callout">Not claimed: 800 live feeds, a finished jury track record, or a fixed database realm (almanacdb2 failed GPAS compile and was abandoned; the live database is pre-fix and disclosed). Warsaw registration and the mainnet arena proof were skipped because GPAS storage charges cut the deployer balance; the arena proof runs on Onyx. Claimed: catalog prepared, rhine-kaub registered on mainnet, quorum and dispute rules implemented and tested, mainnet database/consumer/fixed arena answering HTTP 200.</div>
+<div class="callout">Not claimed: 800 live feeds, a finished jury track record, or a fixed database realm (almanacdb2 failed GPAS compile and was abandoned; the live database is pre-fix and disclosed). Warsaw registration and the mainnet arena proof were skipped because GPAS storage charges cut the deployer balance; the arena proof runs on Onyx. Claimed: catalog prepared, rhine-kaub registered on mainnet, quorum and dispute rules implemented and tested, mainnet database/consumer/fixed arena answering HTTP 200, and a full mainnet settlement loop on the foundation realms: real WSV Kaub reading 199 cm posted to almanac (height 2326148) and riverwatch Watch #1 resolved met=true against threshold 190 (height 2326151, root #1 pinned). The fusion almanacdb sample Submit is not claimed: its storage deposit alone is 688,300 ugnot, above the remaining deployer balance, so that reading waits for sponsor funding.</div>
 </section></div>
 
 <footer><span>Almanac · Gnome Tavern Hackathon · Gno.land</span><span>Design reference: Figma Community dark fintech + admin dashboard systems, rebuilt as a field-station ledger. No template sections.</span></footer>
@@ -182,7 +182,15 @@ $("#runArena").onclick=()=>{const b=+$("#bond").value,j=Math.max(1,+$("#jurors")
 const head=`ARENA · assertion\nclaim     ${$("#claim").value}\nevidence  ${$("#evidence").value}\nbond      ${b.toFixed(2)} GNOT each side\n`;
 $("#arenaOut").textContent=o==="none"?head+`challenge none inside the window\nresult    assertion stands\npayout    proposer bond returned in full`
 :head+`challenge matched bond posted\njury      ${j} bonded providers, evidence packet shown\nresult    ${o} wins\npayout    winner +${(b*.9).toFixed(2)} GNOT, jury pool ${(b*.1).toFixed(2)} GNOT (${(b*.1/j).toFixed(3)} each)\nloser     bond forfeited`};
-document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+b.dataset.view));scrollTo({top:0})});
+const VIEWS=["app","docs","paper","status"];
+function showView(name,push){if(!VIEWS.includes(name))name="app";
+document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.view===name)));
+document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+name));
+if(push&&location.hash!=="#"+name)history.pushState(null,"","#"+name);
+scrollTo({top:0})}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view,true)));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))showView(h,false)});
+showView(location.hash.slice(1),false);
 document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.goto).scrollIntoView());
 document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Copied";setTimeout(()=>b.textContent="Copy snippet",1400)});
 </script></body></html>
