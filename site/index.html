@@ -3,13 +3,13 @@
 <meta name="description" content="Browse the Almanac catalog, test a settlement receipt, simulate an assertion challenge, and read the docs and whitepaper.">
 <style>
 :root{--ink:#101613;--paper:#e8e6dc;--panel:#f4f2e9;--line:#101613;--mut:#5c665f;--sig:#d9480f;--teal:#0b6e5d;--amber:#b7791f;--dark:#14201b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-system,system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-system,system-ui,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .top{position:sticky;top:0;z-index:9;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:10px 20px;border-bottom:4px solid var(--sig)}
 .logo{font-weight:900;letter-spacing:.14em}.logo b{color:#ff8a50}.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.top nav button{background:none;border:1px solid transparent;color:var(--paper);padding:8px 12px;min-height:44px;font-weight:700}
-.top nav button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.top nav a{text-decoration:none;background:none;border:1px solid transparent;color:var(--paper);padding:8px 12px;min-height:44px;font-weight:700}
+.top nav a[aria-current=page]{background:var(--paper);color:var(--ink)}
 .net{font-size:12px;border:1px solid #5c665f;padding:5px 8px}.net i{display:inline-block;width:8px;height:8px;background:#39d98a;border-radius:50%;margin-right:6px}
 .wrap{max-width:1440px;margin:auto;padding:0 20px 70px}
 .mast{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);border-bottom:2px solid var(--line)}
@@ -26,7 +26,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6vw,84px);li
 label{display:block;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px}
 input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);background:#fff;border-radius:0;min-height:44px}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.btn{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:11px 16px;font-weight:800;min-height:44px}.btn:hover{background:var(--sig);border-color:var(--sig)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:11px 16px;font-weight:800;min-height:44px}.btn:hover{background:var(--sig);border-color:var(--sig)}
 .btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{color:#fff}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #c9c6b8;vertical-align:top}th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 tr[data-id]{cursor:pointer}tr[data-id]:hover,tr.sel{background:#e2ddca}
@@ -37,26 +37,22 @@ tr[data-id]{cursor:pointer}tr[data-id]:hover,tr.sel{background:#e2ddca}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);background:var(--panel)}
 .steps article{padding:20px}.steps article+article{border-left:1px solid #b9b6a8}.steps b.num{font-family:Georgia,serif;font-size:40px;color:var(--sig)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-pre{background:var(--dark);color:#d7e8dd;padding:18px;overflow:auto;font-size:13px;line-height:1.6;border-top:6px solid var(--teal)}
+pre{max-width:100%;background:var(--dark);color:#d7e8dd;padding:18px;overflow:auto;font-size:13px;line-height:1.6;border-top:6px solid var(--teal)}
 .doc{display:grid;grid-template-columns:240px minmax(0,760px);gap:44px}.doc nav{position:sticky;top:82px;align-self:start}.doc nav a{display:block;padding:8px 0;border-bottom:1px solid #c9c6b8;text-decoration:none;font-weight:700}
 .doc h3{font-family:Georgia,serif;font-size:28px;margin:30px 0 8px}.doc p,.doc li{color:#2c352f}
 .callout{border-left:8px solid var(--amber);background:#f7ecd2;padding:16px 18px;margin:18px 0}
 footer{padding:28px 0;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .empty{padding:22px;border:1.5px dashed var(--mut);color:var(--mut)}
 @media(max-width:900px){.mast,.grid,.split,.doc{grid-template-columns:1fr}.mast aside{border-left:0;border-top:2px solid var(--line);padding-left:0}.pane+.pane{border-left:0;border-top:2px solid var(--line)}.steps{grid-template-columns:1fr 1fr}.steps article:nth-child(3){border-left:0}.doc nav{position:static}.top{align-items:flex-start}.net{display:none}h1{font-size:46px}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}.steps article+article{border-left:0;border-top:1px solid #b9b6a8}.row{flex-direction:column}.wrap{padding:0 14px 50px}.top nav button{padding:8px 7px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.steps article+article{border-left:0;border-top:1px solid #b9b6a8}.row{flex-direction:column}.wrap{padding:0 14px 50px}.top nav a{padding:8px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header class="top"><div class="logo">ALMANAC<b>.</b></div><span class="net"><i></i>Onyx live · Mainnet live</span>
-<nav role="tablist" aria-label="Almanac sections">
-<button type="button" role="tab" aria-selected="true" data-view="app">App</button><button type="button" role="tab" aria-selected="false" data-view="docs">Docs</button><button type="button" role="tab" aria-selected="false" data-view="paper">Whitepaper</button><button type="button" role="tab" aria-selected="false" data-view="status">Status</button>
-</nav></header>
+<header class="top"><a class="logo" href="index.html" style="text-decoration:none">ALMANAC<b>.</b></a><span class="net"><i></i>Onyx live · Mainnet live</span><nav aria-label="Almanac sections"><a href="index.html" aria-current="page">App</a><a href="docs.html">Docs</a><a href="whitepaper.html">Whitepaper</a><a href="status.html">Status</a></nav></header>
 <main class="wrap">
-<div class="view on" id="view-app">
 <section class="mast"><div><div class="kick">Shared measurement + dispute layer · Gno.land</div>
 <h1>Settle markets from a record anyone can audit.</h1>
 <p class="lede">Almanac stores real-world measurements at the exact time a question asks about. Prediction markets read the same record and keep a receipt. If an answer is disputed, <b>bonds and a jury</b> decide from evidence, not from a creator's say-so.</p>
-<div class="row" style="max-width:560px"><button class="btn" data-goto="catalog">Browse the data catalog</button><button class="btn ghost" data-goto="challenge">Test a challenge</button></div></div>
+<div class="row" style="max-width:560px"><a class="btn" href="#catalog">Browse the data catalog</a><a class="btn ghost" href="#challenge">Test a challenge</a></div></div>
 <aside><ul class="facts">
 <li><b>800</b><span>series ready to register<br>788 river gauges + 12 airport temperatures</span></li>
 <li><b>7</b><span>seed series first<br>4 Rhine gauges, 3 city temperatures</span></li>
@@ -101,56 +97,6 @@ receipt := wt.ReceiptOf(id)</pre><button class="btn ghost copy">Copy snippet</bu
 <article><b class="num">3</b><h3>Pin</h3><p>The first print becomes canonical. Later corrections are annotations. History is never edited quietly.</p></article>
 <article><b class="num">4</b><h3>Settle</h3><p>The market resolves from Almanac and keeps a receipt: series, time, value, source, digest, result.</p></article>
 </div></section>
-</div>
-
-<div class="view" id="view-docs"><section class="sec"><h2>Documentation</h2><p class="sub">What exists, what it costs, and what it does not claim.</p>
-<div class="doc"><nav><a href="#d-realms">Realms</a><a href="#d-api">API</a><a href="#d-cost">Cost</a><a href="#d-sustain">Sustainability</a><a href="#d-roadmap">Roadmap</a><a href="#d-token">Token?</a><a href="#d-risks">Risks</a><a href="#d-trust">Trust limits</a><a href="#d-run">Run a keeper</a></nav><div>
-<h3 id="d-realms">Three realms</h3><p><b>almanacdb</b> is the database: series registration, readings, first-print canonical records, correction annotations. <b>watchtower</b> is a reference consumer: threshold watches that resolve into receipts. <b>arena</b> is the dispute layer: provider bonds, quorum reports, assertions, challenges, jury votes, payouts.</p>
-<h3 id="d-api">API surface</h3><pre>almanacdb:  Register · Fund · Submit · GetCanonical
-            GetLatest · GetSeriesRules · Corrections
-watchtower: Open · Resolve · ReceiptOf · WatchOf
-arena:      RegisterProvider · WithdrawBond · Report
-            GetFinal · Assert · Challenge · Vote
-            Finalize · AssertionResult · BondOf</pre>
-<p>Readings carry series, observation time, value, source reference, and a SHA-256 digest of the source payload. A keeper that cannot find the exact timestamp posts nothing. It never substitutes the nearest value.</p>
-<h3 id="d-cost">Cost, in plain numbers</h3><p>Public APIs cost nothing to read. The real cost is gas and storage per reading on-chain. Activating a series locks a 5 GNOT deposit that funds its keeper. GPAS storage charges on enable consumed much of the deployer balance, so the live mainnet proof is one registered series (rhine-kaub); Warsaw registration and the mainnet arena proof were skipped for balance, with the arena proof run on Onyx instead. The remaining catalog series wait until a market or sponsor funds them.</p>
-<div class="callout">A catalog is not a firehose. Almanac refuses to burn gas posting data nobody asked for. Cadence follows demand: hourly for active series, on-demand for the long tail.</div>
-
-<h3 id="d-sustain">Sustainability: who pays</h3><p>No token, no emissions. A series deposit of 5 GNOT funds keeper stipends (design rate 0.1 GNOT per accepted reading, about 50 readings per deposit). Settlement fees (design rate 0.02 GNOT) refill the series fund; five paid settlements cover one stipend, so fees alone do not sustain a series nobody settles against. Sponsors — the market creator who needs the series — are the main refill path. Hourly cadence only for series with live markets; an empty fund pauses posting while history stays readable.</p>
-<h3 id="d-roadmap">Roadmap: $10k and 10k settlements</h3><p>If $10,000 of runway arrives (prize, retention, or grant; none guaranteed): about 40% keeper/provider incentives, 25% security review and contract fixes, 20% catalog expansion, 15% consumer integrations and docs. Separately, 10,000 paid settlements at 0.02 GNOT would refill 200 GNOT into series funds, about 2,000 keeper stipends. Until then deposits and sponsors carry the system.</p>
-<h3 id="d-token">Tokenization and exit liquidity</h3><p><b>There is no Almanac token. None is promised, pre-sold, or implied.</b> GNOT is the only money here. Tokenization would only be explored after proven settlement volume, with legal review and a purpose GNOT cannot serve. Exit today: provider bonds are withdrawable; series deposits and the slash pool have no refund path in the current code — treat a deposit as spent on readings, not invested. No buyback or liquidity pool is promised.</p>
-<h3 id="d-risks">Risks and dead-end costs</h3><p>First-print poisoning: Submit is permissionless, so a wrong first print can be pinned before the keeper; corrections annotate, never replace. Bond-withdrawal evasion before slash finalizes. Jury no-show resolves for the proposer by tie rule. Locked series deposits and slash pool. GPAS can delay mainnet enable; storage deposits are not refundable. A wrong public source yields a well-audited wrong record. Fixes for each are listed in the whitepaper before any scale-up of real money.</p>
-<h3 id="d-trust">Trust limits</h3><p>Putting a number on-chain does not make it true. The first line of trust is the named public source. Almanac adds auditability: source, timestamp, digest, first print, corrections, and receipt are public and cannot be changed quietly. Provider quorum and bonds raise the cost of lying. Jury review covers questions no catalog series can answer.</p>
-<h3 id="d-run">Run a keeper</h3><p>Anyone can run a keeper for a funded series. The posting rules live in the realm, not on our server. If this team stops, old records stay readable on-chain; only new readings for unfunded series stop.</p>
-</div></div></section></div>
-
-<div class="view" id="view-paper"><section class="sec"><h2>Whitepaper</h2><p class="sub">Almanac: a shared measurement and dispute layer for Gno.land. Version 0.2, 16 December 2026.</p>
-<div class="doc"><nav><a href="#w-problem">1 Problem</a><a href="#w-design">2 Design</a><a href="#w-econ">3 Economics</a><a href="#w-rivals">4 Why not existing oracles</a><a href="#w-limits">5 Limits</a><a href="#w-roadmap">6 Roadmap</a><a href="#w-token">7 Token?</a><a href="#w-risks">8 Risks</a></nav><div>
-<h3 id="w-problem">1. Problem</h3><p>Prediction markets can run without Almanac. Their weak point is settlement. Creators often resolve their own markets. Price oracles answer the latest price, not a river level or temperature at an exact time. Public sources correct data after settlement, and without a first print and receipt nobody can prove which value decided the outcome. At Delphi scale, more than a hundred markets each needed specific data; every market repeating its own keeper and resolver wastes money and produces private versions of the truth.</p>
-<h3 id="w-design">2. Design</h3><p>Almanac fuses two proven machines. From Flare: independent providers fetch external data and agree by quorum and median. From UMA: answers stand behind a bond, challengers match the bond, and only disputed cases reach a jury. Almanac adds what both lack for prediction settlement: a catalog of named measurement series, exact-time records, first-print immutability, correction annotations, and settlement receipts.</p><p>The catalog holds 800 series ready to register: 788 WSV Pegelonline river gauges and 12 METAR airport temperatures. Seven seed series go first. The rest activate on demand.</p>
-<h3 id="w-econ">3. Economics</h3><p>Series deposits fund keepers. Settlement fees and market sponsors refill them. Providers bond at least 1 GNOT to report; jurors need at least 5 GNOT bonded; outlier reports lose 10% of bond to the slash pool. Assertion and challenge bonds are equal; the winner receives 90% of the loser's bond and jurors split 10%. Normal cases stay cheap because no jury meets. Disputes pay for themselves from the losing bond.</p>
-<h3 id="w-rivals">4. Why not existing oracles</h3><p>Waag, Tapster, and Clarion answer prices. Seerhall runs a jury without a data engine. UMA settles assertions but does not find or archive measurements. Flare proves feeds and attestations but is not a Gno settlement database with receipts. Almanac is the shared layer underneath many markets: find the real data, prove the exact time, archive the first print, settle, and challenge only when needed.</p>
-<h3 id="w-limits">5. Limits</h3><p>Source truth still matters. A wrong public source produces a well-audited wrong record until a correction annotation lands. Jury quality depends on bonded providers showing up. Mainnet almanacdb, watchtower, and the fixed arena2 are GPAS-enabled and answering (HTTP 200, checked 16 December 2026). The database realm is the pre-fix version and is disclosed as such; the security fix that is live on mainnet is arena2 (bond locked during report/vote, proposer/challenger barred from voting, jury no-show/tie voids with full refund).</p>
-
-<h3 id="w-roadmap">6. Sustainability and roadmap</h3><p>Every reading is paid by somebody specific or it does not happen: series deposit (5 GNOT, about 50 keeper stipends), settlement fees (0.02 GNOT design rate; five settlements cover one stipend), and sponsor top-ups as the main long-tail refill. Cadence follows demand, so gas follows usage. A $10,000 runway scenario splits roughly 40% incentives, 25% security fixes, 20% catalog expansion, 15% integrations. The usage milestone is 10,000 paid settlements, refilling about 200 GNOT. Neither the money nor the milestone is guaranteed.</p>
-<h3 id="w-token">7. Tokenization: possibility, not a promise</h3><p>There is no Almanac token and none is promised. GNOT carries deposits, bonds, fees, and stipends. A token would only be explored after proven volume, legal review, and a purpose GNOT cannot serve. Provider bonds are withdrawable; series deposits and the slash pool currently have no exit path and must be treated as spent, not invested.</p>
-<h3 id="w-risks">8. Risks and dead-end costs</h3><p>Permissionless first-print poisoning, bond withdrawal before slash, jury no-show tie rule, interested jurors, locked deposits and slash pool, GPAS delay, non-refundable storage deposits, wrong or changing public sources, and thin settlement demand. Each has a listed fix; real money scales only after they ship.</p>
-</div></div></section></div>
-
-<div class="view" id="view-status"><section class="sec"><h2>Status, without cosmetics</h2><p class="sub">Checked 16 December 2026. GPAS is the Gno package review gate: a broadcast realm stays inert until it is enabled.</p>
-<table><thead><tr><th>Realm</th><th>Onyx testnet</th><th>Mainnet</th><th>Proof</th></tr></thead><tbody>
-<tr><td class="mono">almanacdb</td><td><span class="tag live">Live 200</span></td><td><span class="tag live">Live 200</span></td><td>deploy height 2320381 · rhine-kaub registered height 2322234</td></tr>
-<tr><td class="mono">watchtower</td><td><span class="tag live">Live 200</span></td><td><span class="tag live">Live 200</span></td><td>deploy height 2320383 · GPAS enabled 16 Dec</td></tr>
-<tr><td class="mono">arena2 (fixed)</td><td><span class="tag live">Live 200</span></td><td><span class="tag live">Live 200</span></td><td>deploy height 2321193 · arena proof run on Onyx (mainnet proof skipped for balance)</td></tr>
-</tbody></table>
-<p style="margin-top:18px"><a class="btn" href="https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb">almanacdb mainnet</a>
-<a class="btn ghost" href="https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower">watchtower mainnet</a>
-<a class="btn ghost" href="https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena2">arena2 mainnet</a>
-<a class="btn ghost" href="https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb">almanacdb on Onyx</a>
-<a class="btn ghost" href="https://github.com/arrijalu/almanac">Public repo</a></p>
-<div class="callout">Not claimed: 800 live feeds, a finished jury track record, or a fixed database realm (almanacdb2 failed GPAS compile and was abandoned; the live database is pre-fix and disclosed). Warsaw registration and the mainnet arena proof were skipped because GPAS storage charges cut the deployer balance; the arena proof runs on Onyx. Claimed: catalog prepared, rhine-kaub registered on mainnet, quorum and dispute rules implemented and tested, mainnet database/consumer/fixed arena answering HTTP 200, and a full mainnet settlement loop on the foundation realms: real WSV Kaub reading 199 cm posted to almanac (height 2326148) and riverwatch Watch #1 resolved met=true against threshold 190 (height 2326151, root #1 pinned). The fusion almanacdb sample Submit is not claimed: its storage deposit alone is 688,300 ugnot, above the remaining deployer balance, so that reading waits for sponsor funding.</div>
-</section></div>
-
 <footer><span>Almanac · Gnome Tavern Hackathon · Gno.land</span><span>Design reference: Figma Community dark fintech + admin dashboard systems, rebuilt as a field-station ledger. No template sections.</span></footer>
 </main>
 <script>
@@ -182,15 +128,5 @@ $("#runArena").onclick=()=>{const b=+$("#bond").value,j=Math.max(1,+$("#jurors")
 const head=`ARENA · assertion\nclaim     ${$("#claim").value}\nevidence  ${$("#evidence").value}\nbond      ${b.toFixed(2)} GNOT each side\n`;
 $("#arenaOut").textContent=o==="none"?head+`challenge none inside the window\nresult    assertion stands\npayout    proposer bond returned in full`
 :head+`challenge matched bond posted\njury      ${j} bonded providers, evidence packet shown\nresult    ${o} wins\npayout    winner +${(b*.9).toFixed(2)} GNOT, jury pool ${(b*.1).toFixed(2)} GNOT (${(b*.1/j).toFixed(3)} each)\nloser     bond forfeited`};
-const VIEWS=["app","docs","paper","status"];
-function showView(name,push){if(!VIEWS.includes(name))name="app";
-document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.view===name)));
-document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+name));
-if(push&&location.hash!=="#"+name)history.pushState(null,"","#"+name);
-scrollTo({top:0})}
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view,true)));
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))showView(h,false)});
-showView(location.hash.slice(1),false);
-document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.goto).scrollIntoView());
 document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Copied";setTimeout(()=>b.textContent="Copy snippet",1400)});
 </script></body></html>
