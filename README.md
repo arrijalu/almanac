@@ -1,78 +1,249 @@
-# Almanac — exact-time river evidence on Gno.land
+# Almanac — a data machine and a dispute machine for Gno.land
 
-Ask why a river watch triggered at noon, and Almanac shows the exact gauge
-reading the rule used — even after someone files a correction.
+**In one sentence:** Almanac stores real-world measurements on Gno.land
+(river levels, temperatures, and more) so any app can ask *"what was the
+value at exactly this time?"* — and when people disagree about an answer,
+a bond-and-jury system settles the dispute.
 
-Almanac is a public, append-only archive of exact-time water-level readings
-for one station: WSV PEGELONLINE station **KAUB** on the Rhine (station
-25700100, timeseries W, centimetres relative to gauge datum, one sample every
-15 minutes). The first post for an observation time becomes the canonical
-**root** for that time and can never be edited or deleted. Later claims about
-the same reading are annotations — an equal value corroborates, a different
-value proposes a correction — and annotations never change the root.
+Think of it as two machines joined together:
 
-**Riverwatch** is the demonstration consumer: anyone opens a threshold watch
-on a future exact observation time; anyone later resolves it. Resolution
-reads only `almanac.RootAt(t)` and persists the receipt (root id, observed
-time, value, threshold, result) exactly once. A later correction cannot
-rewrite the receipt, so the decision can be replayed and audited forever.
+- **A data machine, in the style of Flare.** Many providers fetch data
+  from named public sources. Their reports are combined (median of a
+  quorum), bad outliers are punished, and the result is stored forever
+  with its evidence.
+- **A dispute machine, in the style of UMA.** Anyone can assert an
+  answer by putting up a bond. If nobody challenges it, it becomes
+  final. If someone challenges with an equal bond, a jury of bonded
+  providers votes, and the loser pays.
 
-## Live deployments
+## The problem
+
+Prediction markets and settlement apps need answers about the real
+world: *was the Rhine at Kaub at least 200 cm at 03:15? Was Warsaw
+below freezing at 06:00?* Today on Gno.land:
+
+1. Price oracles answer "price now" — not river levels, temperatures,
+   or any value at an exact past time.
+2. Market creators often resolve their own markets. You must trust them.
+3. Public sources sometimes correct their data later. Without a saved
+   first version, nobody can prove which value a settlement used.
+4. With 100+ markets, every market team searching for data and building
+   its own resolver repeats the same work 100+ times.
+
+Almanac is the shared layer underneath: register a data series once,
+providers keep it fed, every app reads the same record, and disputes
+are settled only when someone actually disagrees.
+
+## How it works
+
+### 1. Series and the 800-series catalog (the Flare-style part)
+
+A **series** is one measurable thing: a name, a named public source, a
+unit, a reporting period, and a sane value range. Example:
+`rhine-kaub` = Rhine water level at Kaub, in centimetres, from WSV
+Pegelonline, every 15 minutes.
+
+We generated a catalog from the live public APIs: **800 series ready to
+register** — 788 WSV Pegelonline river gauges across Germany + 12 METAR
+airport temperature stations (`keeper/catalog.py` regenerates it).
+"Ready to register" is the honest wording: the catalog exists and is
+verified against the live APIs, but the 800 are **not** all registered
+on-chain. A series goes on-chain when someone needs it and funds it.
+That keeps gas costs proportional to real use, not to catalog size.
+
+The first **seed of 7 series**: `rhine-kaub`, `rhine-mainz`,
+`rhine-koeln`, `rhine-bonn` (cm), `temp-warsaw`, `temp-berlin`,
+`temp-munich` (tenths of °C). See "Status" below for exactly how far
+the seed has got on each network — we do not claim more than is proven.
+
+### 2. Readings: first print wins, corrections are linked
+
+A keeper (anyone can run one; `keeper/keeper_wide.py`) fetches the
+reading for an exact observation time from the public source and posts
+the value, the time, a source reference, and a SHA-256 digest of the
+source bytes. If the exact timestamp is missing, the keeper fails
+closed — it never substitutes a nearby value.
+
+The first reading posted for a (series, time) becomes the **canonical**
+record and can never be edited or deleted. If the source later
+corrects the value, the correction is stored as a linked record next
+to the original. History is never silently rewritten, so a settlement
+receipt always points at the exact record it used.
+
+### 3. Providers, quorum, median, slashing (in `r/arena`)
+
+Providers register with a bond (minimum 1 GNOT). For a given series and
+time, providers report values; once 3 reports exist, the **median**
+becomes final. A report far from the median is an outlier: its
+provider loses 10% of their bond to a slash pool. This is the
+Flare-style aggregation, applied to non-price measurements.
+
+### 4. Assertions, challenge, jury (the UMA-style part, also `r/arena`)
+
+For questions that are not in the catalog, anyone can **assert** an
+answer with evidence and a bond (minimum 1 GNOT). Then:
+
+- No challenge within 1 hour → the assertion is final, bond returned.
+- A challenger posts an **equal bond** within the hour → the case goes
+  to a jury. Jurors are providers with a bond of at least 5 GNOT;
+  they vote during the following hour, looking at the evidence both
+  sides posted.
+- After the jury window, anyone can finalize. The winner gets their
+  bond back plus 90% of the loser's bond; the remaining 10% is split
+  among jurors who voted with the winner.
+
+Normal cases stay cheap (no voting at all). Only real disputes pay for
+a jury.
+
+### 5. Consumers settle against receipts (`r/watchtower`)
+
+Watchtower is the reference consumer, the pattern any market can copy:
+open a threshold watch on any series at a future exact time
+("Kaub ≥ 200 cm at 03:15"), then anyone resolves it. Resolution reads
+the canonical Almanac record once and stores a **receipt** — record ID,
+value, threshold, result — forever. Later corrections cannot change
+the receipt, so anyone can replay and audit the decision.
+
+## Status — honest, as of 16 Dec 2026
 
 Deployer namespace: `g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9`
 
-| Network | Realm | Path | Status |
-|---|---|---|---|
-| Gno.land mainnet (gnoland-1) | almanac | `gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanac` | addpkg height 2319050; GPAS passed, enabling 2026-12-16 13:12 WIB |
-| Gno.land mainnet (gnoland-1) | riverwatch | `gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/riverwatch` | addpkg height 2319052; GPAS review pending at time of writing |
-| Onyx testnet | almanac | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanac | live, HTTP 200 |
-| Onyx testnet | riverwatch | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/riverwatch | live, HTTP 200 |
+### Onyx testnet
 
-Mainnet realms are inert until GPAS enables them; the mainnet watch/post/
-resolve proof lands after enable. Full tx hashes and heights:
-[docs/evidence-mainnet-16dec.md](docs/evidence-mainnet-16dec.md) and
-[docs/evidence-onyx-16dec.md](docs/evidence-onyx-16dec.md).
+| Realm | Link | Status |
+|---|---|---|
+| almanacdb | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb | live, HTTP 200; seed of 7 series submitted |
+| watchtower | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower | live, HTTP 200 |
+| arena | https://onyx.testnets.gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena | addpkg broadcast (height 1895234); link still 404 = GPAS not yet enabled, so **not** claimed live |
 
-On Onyx the full loop already ran with real data: watch #1 (threshold
-200 cm) resolved `met=true` against the exact 2026-12-16T03:15:00+01:00 Kaub
-sample (200 cm), pinning root #1.
+### Gno.land mainnet (gnoland-1)
 
-## Verify in 3 steps
+All three fusion realms are broadcast on mainnet but **inert until
+GPAS enables them** — their pages return 404 today. We will update this
+section when they enable; until then, do not treat mainnet fusion as
+live.
 
-1. Open a resolved watch on riverwatch; note the pinned rootID, observed
-   time, and cm value in the receipt.
-2. Open that observation on almanac; compare value, time, poster, digest.
-3. Fetch the WSV PEGELONLINE Kaub W sample for that exact timestamp and
-   compare it — and the saved-bytes digest — against the root. Annotations
-   may disagree; the root and the receipt do not move.
+| Realm | Path | addpkg height |
+|---|---|---|
+| almanactypes (package) | `gno.land/p/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanactypes` | 2320377 |
+| almanacdb | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb | 2320381 |
+| watchtower | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/watchtower | 2320383 |
+| arena | https://gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/arena | 2320385 |
 
-## Layout
+Tx hashes, gas, and the full deployment log:
+[docs/evidence-fusion-16dec.md](docs/evidence-fusion-16dec.md).
 
-- `r/almanac/` — first-print archive: `Post`, `Annotate`, scalar reads
-  (`RootAt`, `ValueOf`, `DigestOf`, …), bounded `Render`.
-- `r/riverwatch/` — threshold watch: `Open`, `Resolve`, immutable receipt
-  reads (`PinnedRoot`, `ReceiptOf`, …), bounded `Render`.
-- `keeper/` — off-chain keeper that fetches the exact-timestamp WSV sample,
-  digests the saved bytes, and posts; fails closed on any mismatch
-  (see [keeper/README.md](keeper/README.md)).
-- `docs/` — deployment evidence (heights, tx hashes, GPAS state).
+The earlier narrow version (single Kaub series: `r/almanac` +
+`r/riverwatch`, mainnet heights 2319050 / 2319052) is still in this
+repo and still the proven end-to-end loop on Onyx: a 200 cm watch
+resolved `met=true` against the exact 2026-12-16T03:15+01:00 Kaub
+sample. The fusion version generalizes that loop to any series and
+adds providers and disputes.
+
+### The deposit math, plainly
+
+Registering a series locks a **5 GNOT deposit** that funds its
+keepers. The full seed of 7 would lock 7 × 5 = **35 GNOT**. After the
+mainnet broadcasts the deployer holds **25.3806 GNOT** — not enough
+for all seven at once, and GPAS storage charges are still to come.
+So the mainnet finisher registers **one series first** (`rhine-kaub`),
+opens a watch, posts a real sample, resolves it, and runs one arena
+assert/challenge/vote/finalize cycle. The other six seed series follow
+as funding allows. Anyone can also register and fund any catalog
+series themselves — registration is permissionless.
+
+## Money model
+
+- Series deposit (5 GNOT) + funding from sponsors/markets pays keeper
+  stipends (0.1 GNOT per inserted reading) from that series' own
+  reserves only. A series with no funds stops getting new readings;
+  its history stays readable forever.
+- Provider and assertion bonds make lying expensive: outliers are
+  slashed 10%, a losing assertion/challenge bond pays the winner and
+  the jury.
+- Data sources are public APIs (WSV Pegelonline, aviationweather
+  METAR) — no licence cost. Keepers are replaceable couriers; if we
+  stop running ours, anyone else can run one.
+
+## How to integrate
+
+Read a canonical value from your realm:
+
+```go
+import almanac "gno.land/r/g188r9satdtuxv3e80s388nl8qkrtuarc78p23m9/almanacdb"
+
+value, anchor, recordID, ok := almanac.GetCanonical("rhine-kaub", obsUnix)
+obs, value, anchor, recordID, ok := almanac.GetLatest("temp-warsaw")
+```
+
+Store `recordID` in your receipt — that pins the exact evidence your
+settlement used. For threshold settlement, copy the watchtower pattern
+(`Open` → `Resolve` → `ReceiptOf`). For questions outside the catalog,
+use the arena: `Assert` with a bond, wait out the challenge window,
+then read `AssertionResult(id)`; for provider-aggregated values read
+`GetFinal(series, obs)`.
+
+Note on paths: sources in this repo use the development paths
+(`gno.land/r/dev/almanac_v1`, `gno.land/r/dev/watchtower_v1`,
+`gno.land/r/dev/arena`) that the deploy step renames into the deployer
+namespace above.
+
+## Repository layout
+
+- `r/almanacdb/` — multi-series database: `Register`, `Submit` /
+  `SubmitVolunteer`, `GetCanonical`, `GetLatest`, `Corrections`,
+  `Fund`, `GetSeriesRules`.
+- `r/watchtower/` — threshold-watch consumer with immutable receipts.
+- `r/arena/` — provider bonds, quorum/median reports with outlier
+  slashing, assert/challenge/jury/finalize.
+- `r/almanac/`, `r/riverwatch/` — the earlier narrow single-series
+  version, kept as the proven reference loop.
+- `keeper/` — `catalog.py` (regenerates the 800-series catalog from
+  live APIs), `keeper_wide.py` (fetches the 7 seed series, fail-closed,
+  dry-run JSON), plus the narrow keeper.
+- `docs/` — deployment evidence and the UMA/Flare benchmark analysis.
+
+Known gap: `almanacdb` imports the shared types package
+`gno.land/p/dev/almanactypes_v1`. It is deployed on Onyx and mainnet
+(height 2320377), but its source snapshot was not in the fusion source
+bundle used for this repo update; adding it is the next repo task.
 
 ## Tests
 
+On the builder host (16 Dec): `gno fmt`/lint clean; `gno test` passes
+for `r/arena`, `p/almanactypes`, `r/watchtower`, `r/almanac`; keeper
+unit tests 4/4. This repo-update machine has no `gno` toolchain,
+so tests were not re-run here — run them with:
+
 ```
 gno test ./r/...
+python3 -m unittest discover -s keeper -p 'test_*.py'
 ```
 
-Both realm suites pass (duplicate-race first-wins, invalid writes leave no
-partial index, annotate never changes root, missing exact time stays
-pending, pagination beyond ten, lifecycle receipt immutable, threshold
-equality, below-threshold, no backdating). Keeper unit tests: 6/6.
+## How this maps to the Gnome Tavern rubric
+
+- **Technical quality (40%)** — multi-series registry with first-print
+  and linked corrections, exact-time fail-closed keeper with source
+  digests, provider quorum/median with slashing, bond/challenge/jury
+  disputes, consumer receipts, Onyx live + mainnet broadcast.
+- **User appeal (20%)** — a market creator no longer builds a resolver
+  or resolves their own market; a user opens a receipt and sees the
+  series, time, value, source, digest, and threshold behind a result.
+- **Creativity (20%)** — not another price oracle and not another
+  market: a shared measurement + dispute layer under many markets,
+  Flare-style data with UMA-style optimistic disputes, shaped by the
+  exact-time/source-ambiguity lessons of running 100+ Delphi markets.
+- **Docs/demo (20%)** — this README, evidence docs with heights and tx
+  hashes, and one demo flow: pick a series → open a watch → keeper
+  posts real data → watch resolves → receipt opens → challenge path
+  shown for a wrong assertion.
 
 ## Trust limits — read this
 
-Almanac proves **attribution and reproducibility, not truth**. If the first
-post for a time is false, consumers of that root will be wrong forever; the
-digest lets anyone check the claim against the saved source bytes, and
-annotations make disagreement public, but nothing here can force the first
-writer to be honest. Riverwatch is a demonstration, not an official
-navigation or safety advisory. Gauge level is not river depth.
+Almanac proves **attribution and reproducibility, not truth**. A
+reading is only as honest as its named public source and the keeper
+who posted it; the digest lets anyone check the claim against the
+source bytes, corrections and challenges make disagreement public and
+expensive, but nothing forces a first writer to be honest. River
+gauge level is not river depth, and nothing here is a navigation or
+safety advisory.
