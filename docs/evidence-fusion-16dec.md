@@ -32,3 +32,13 @@ Routing: Astra direct via ByKitsune connector (1 call, gpt-6.2-astra, 9,719 toke
 - Link 3 realm masih 404 = GPAS inert, pola enable ~1 jam+review.
 - Finisher systemd almanac-fusion-finish.service aktif di .102: tunggu enable -> Register rhine-kaub (deposit 5 GNOT terkunci; seed 7 butuh 35 > saldo, jadi 1 series dulu) -> Open watch -> Submit sample asli -> Resolve -> arena RegisterProvider 5 + Assert 1 + Challenge 1 (key kedua didanai 2) + Vote -> Finalize setelah jury window 2 jam. Log evidence/mainnet-fusion-finish.log di .102.
 - PENDING verifikasi: GPAS enable, link 200, tx seed/watch/resolve, arena finalize, saldo akhir. Jangan klaim live sebelum itu.
+
+## Contract safety + live check (16 Dec ~13:52 WIB)
+- Onyx HTTP 200: almanac, riverwatch, almanacdb, watchtower, arena (arena now enabled).
+- Mainnet HTTP 200: almanac only. riverwatch/almanacdb/watchtower/arena 404 = GPAS inert; qfile arena mainnet "not available" confirms.
+- On-chain source verified renamed: arenaAddr=PackageAddress(gno.land/r/g188.../arena), almanacdb imports p/g188.../almanactypes. Repo dev/... paths are pre-rename templates.
+- Balances: Onyx deployer 279.4823 GNOT, mainnet 25.3806 GNOT.
+- Onyx renders: almanacdb "No series registered yet", watchtower "No watches yet", arena providers/reports/assertions 0. Seed/watch proof NOT yet on fusion realms.
+- Safety findings (fix before scaling real money): permissionless Submit first-print poisoning; WithdrawBond anytime (slash evasion, jury exit); jury no-show tie -> proposer wins; proposer/challenger can vote; slashPool + series deposits locked no exit; arena Report no obs/digest validation, finalizes at exactly 3 reports.
+- Video v2 96s app demo gate PASS frozen 19.7%.
+- Docs/whitepaper v0.2: sustainability, roadmap $10k + 10k settlements, tokenization possibility only (no token promised), exit liquidity limits, risks/dead-end costs.
