@@ -1,0 +1,11 @@
+test_bad_sample (test_keeper.Gate.test_bad_sample) ... ok
+test_changed_bytes (test_keeper.Gate.test_changed_bytes) ... ok
+test_cli_gate (test_keeper.Gate.test_cli_gate) ... ok
+test_http_failure (test_keeper.Gate.test_http_failure) ... ok
+test_metadata (test_keeper.Gate.test_metadata) ... ok
+test_saved_bytes_and_offset (test_keeper.Gate.test_saved_bytes_and_offset) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.562s
+
+OK

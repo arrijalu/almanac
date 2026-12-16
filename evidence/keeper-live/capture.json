@@ -1,0 +1,190 @@
+{
+  "station": {
+    "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/1d26e504-7f9e-480a-b52c-5932be6549ab.json?includeTimeseries=true",
+    "status": 200,
+    "headers": [
+      [
+        "Date",
+        "Tue, 15 Dec 2026 03:23:05 GMT"
+      ],
+      [
+        "Server",
+        "Webserver"
+      ],
+      [
+        "Access-Control-Allow-Origin",
+        "*"
+      ],
+      [
+        "Access-Control-Allow-Methods",
+        "GET,OPTIONS"
+      ],
+      [
+        "Cache-Control",
+        "max-age=14, must-revalidate, no-transform, proxy-revalidate"
+      ],
+      [
+        "Expires",
+        "Tue, 15 Dec 2026 03:23:19 GMT"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000 ; includeSubDomains"
+      ],
+      [
+        "X-XSS-Protection",
+        "1; mode=block"
+      ],
+      [
+        "X-Frame-Options",
+        "SAMEORIGIN"
+      ],
+      [
+        "X-Content-Type-Options",
+        "nosniff"
+      ],
+      [
+        "Content-Type",
+        "application/json;charset=UTF-8"
+      ],
+      [
+        "Vary",
+        "Accept-Encoding"
+      ],
+      [
+        "Content-Security-Policy",
+        "object-src 'none'; img-src 'self' https://pegelonline.wsv.de/ https://via.bund.de/ https://www.wettergefahren.de/DWD/wetter/radar/Webradar_Deutschland.jpg https://www.bafg.de/php/deutsches-eck.jpg; script-src 'self' 'unsafe-eval' https://pegelonline.wsv.de/; worker-src 'self' data: blob:; frame-ancestors 'self' https://pegelonline.wsv.de/"
+      ],
+      [
+        "X-Content-Security-Policy",
+        "object-src 'none'; img-src 'self' https://pegelonline.wsv.de/ https://via.bund.de/ https://www.wettergefahren.de/DWD/wetter/radar/Webradar_Deutschland.jpg https://www.bafg.de/php/deutsches-eck.jpg; script-src 'self' 'unsafe-eval' https://pegelonline.wsv.de/; worker-src 'self' data: blob:; frame-ancestors 'self' https://pegelonline.wsv.de/"
+      ],
+      [
+        "Referrer-Policy",
+        "origin-when-cross-origin"
+      ],
+      [
+        "ETag",
+        "\"0c52f1fd0f38f4ef9ca909dfc917248d1\""
+      ],
+      [
+        "Access-Control-Expose-Headers",
+        "Content-Security-Policy, Location"
+      ],
+      [
+        "Access-Control-Max-Age",
+        "600"
+      ],
+      [
+        "Transfer-Encoding",
+        "chunked"
+      ],
+      [
+        "Set-Cookie",
+        "1dc1b3622afc4a4a55c7c7b29953c00ee0b54c869a082e0a1955011150f897b6=4bb3a3d8f26ce6767bf9b634102630b9700327312d4bf2d1ba045a1faf9e1e88fb8f8b2f;Version=1;Max-Age=3600;path=/;secure;httponly;SameSite=Strict"
+      ],
+      [
+        "Connection",
+        "close"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains"
+      ]
+    ],
+    "fetched_utc": "2026-12-15T03:23:05.327506+00:00",
+    "sha256": "de7a2dd5b504c10b7f5c6c9f0e3aafb2186d836a271804adf46cd87920fedd42"
+  },
+  "measurements": {
+    "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/1d26e504-7f9e-480a-b52c-5932be6549ab/W/measurements.json?start=P1D",
+    "status": 200,
+    "headers": [
+      [
+        "Date",
+        "Tue, 15 Dec 2026 03:23:05 GMT"
+      ],
+      [
+        "Server",
+        "Webserver"
+      ],
+      [
+        "Access-Control-Allow-Origin",
+        "*"
+      ],
+      [
+        "Access-Control-Allow-Methods",
+        "GET,OPTIONS"
+      ],
+      [
+        "Cache-Control",
+        "no-transform"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000 ; includeSubDomains"
+      ],
+      [
+        "X-XSS-Protection",
+        "1; mode=block"
+      ],
+      [
+        "X-Frame-Options",
+        "SAMEORIGIN"
+      ],
+      [
+        "X-Content-Type-Options",
+        "nosniff"
+      ],
+      [
+        "Content-Type",
+        "application/json;charset=UTF-8"
+      ],
+      [
+        "Vary",
+        "Accept-Encoding"
+      ],
+      [
+        "Content-Security-Policy",
+        "object-src 'none'; img-src 'self' https://pegelonline.wsv.de/ https://via.bund.de/ https://www.wettergefahren.de/DWD/wetter/radar/Webradar_Deutschland.jpg https://www.bafg.de/php/deutsches-eck.jpg; script-src 'self' 'unsafe-eval' https://pegelonline.wsv.de/; worker-src 'self' data: blob:; frame-ancestors 'self' https://pegelonline.wsv.de/"
+      ],
+      [
+        "X-Content-Security-Policy",
+        "object-src 'none'; img-src 'self' https://pegelonline.wsv.de/ https://via.bund.de/ https://www.wettergefahren.de/DWD/wetter/radar/Webradar_Deutschland.jpg https://www.bafg.de/php/deutsches-eck.jpg; script-src 'self' 'unsafe-eval' https://pegelonline.wsv.de/; worker-src 'self' data: blob:; frame-ancestors 'self' https://pegelonline.wsv.de/"
+      ],
+      [
+        "Referrer-Policy",
+        "origin-when-cross-origin"
+      ],
+      [
+        "ETag",
+        "\"03fa9fc24859fb7cec4fa262d2dc36999\""
+      ],
+      [
+        "Access-Control-Expose-Headers",
+        "Content-Security-Policy, Location"
+      ],
+      [
+        "Access-Control-Max-Age",
+        "600"
+      ],
+      [
+        "Transfer-Encoding",
+        "chunked"
+      ],
+      [
+        "Set-Cookie",
+        "1dc1b3622afc4a4a55c7c7b29953c00ee0b54c869a082e0a1955011150f897b6=4bb3a3d8f26ce6767bf9b634102630b9700327312d4bf2d1ba045a1faf9e1e88fb8f8b2f;Version=1;Max-Age=3600;path=/;secure;httponly;SameSite=Strict"
+      ],
+      [
+        "Connection",
+        "close"
+      ],
+      [
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains"
+      ]
+    ],
+    "fetched_utc": "2026-12-15T03:23:06.039554+00:00",
+    "sha256": "e3267c425566c6b422f0135a84f818be054c0999ea5dca6fc3ae09e75b820115"
+  }
+}

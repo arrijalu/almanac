@@ -1,0 +1,34 @@
+{
+  "uuid": "1d26e504-7f9e-480a-b52c-5932be6549ab",
+  "number": "25700100",
+  "shortname": "KAUB",
+  "longname": "KAUB",
+  "km": 546.23,
+  "agency": "STANDORT BINGEN",
+  "longitude": 7.764962,
+  "latitude": 50.085438,
+  "voiceServiceNumber": "+49 228 286527 558",
+  "water": {
+    "shortname": "RHEIN",
+    "longname": "RHEIN"
+  },
+  "timeseries": [
+    {
+      "shortname": "Q",
+      "longname": "ABFLUSS_ROHDATEN",
+      "unit": "m³/s",
+      "equidistance": 15
+    },
+    {
+      "shortname": "W",
+      "longname": "WASSERSTAND ROHDATEN",
+      "unit": "cm",
+      "equidistance": 15,
+      "gaugeZero": {
+        "unit": "m. ü. NHN",
+        "value": 67.669,
+        "validFrom": "2019-11-01"
+      }
+    }
+  ]
+}
